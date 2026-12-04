@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" style="background:#FFFFFF;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-variant-numeric:tabular-nums;">
+<rect width="1200" height="390" fill="#FFFFFF"/>
+<text x="36" y="32" font-size="17" font-weight="700" fill="#0F2942">100% GPU-Resident Long-Context Scaling (128K / 256K / Native 1M) &amp; 32 GB VRAM Budget</text>
+<text x="36" y="52" font-size="11.5" fill="#627D98">18 / 18 Needle-in-a-Haystack passkey recall (5% / 50% / 95% depths, zero cyclic duplication), 0 PCIe KV swaps</text>
+<line x1="36" y1="66" x2="1164" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="92" font-size="13" font-weight="700" fill="#0F2942">A. Steady-State Decode Across Context Tiers (tok/s)</text>
+<circle cx="40" cy="108" r="4.2" fill="#0F3557"/><text x="50" y="112" font-size="10.5" fill="#334E68">+DFlash2 Speculative</text>
+<circle cx="192" cy="108" r="4.2" fill="#1F7A73"/><text x="202" y="112" font-size="10.5" fill="#334E68">Pure m=1</text>
+<line x1="278" y1="108" x2="298" y2="108" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3"/><text x="304" y="112" font-size="10.5" font-weight="600" fill="#B45309">PRO 6000 96GB Short-Ctx (320.3)</text>
+<line x1="82" y1="336.0" x2="558" y2="336.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="339.5" text-anchor="middle" font-size="10" fill="#627D98">0</text>
+<line x1="82" y1="277.2" x2="558" y2="277.2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="280.7" text-anchor="middle" font-size="10" fill="#627D98">150</text>
+<line x1="82" y1="218.3" x2="558" y2="218.3" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="221.8" text-anchor="middle" font-size="10" fill="#627D98">300</text>
+<line x1="82" y1="159.5" x2="558" y2="159.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="163.0" text-anchor="middle" font-size="10" fill="#627D98">450</text>
+<line x1="82" y1="210.3" x2="558" y2="210.3" stroke="#B45309" stroke-width="1.2" stroke-dasharray="4,3"/>
+<rect x="124.3" y="154.0" width="34" height="182.0" rx="2.5" fill="#0F3557"/>
+<text x="141.3" y="148.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F3557">463.9</text>
+<rect x="164.3" y="240.2" width="34" height="95.8" rx="2.5" fill="#1F7A73"/>
+<text x="181.3" y="234.2" text-anchor="middle" font-size="10" font-weight="600" fill="#1F7A73">244.1</text>
+<text x="161.3" y="353" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0F2942">128K (131,095 tok)</text>
+<text x="161.3" y="368" text-anchor="middle" font-size="9.5" fill="#627D98">INT8 KV · 3/3 NIAH</text>
+<rect x="283.0" y="167.6" width="34" height="168.4" rx="2.5" fill="#0F3557"/>
+<text x="300.0" y="161.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F3557">429.4</text>
+<rect x="323.0" y="248.7" width="34" height="87.3" rx="2.5" fill="#1F7A73"/>
+<text x="340.0" y="242.7" text-anchor="middle" font-size="10" font-weight="600" fill="#1F7A73">222.6</text>
+<text x="320.0" y="353" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0F2942">256K (262,167 tok)</text>
+<text x="320.0" y="368" text-anchor="middle" font-size="9.5" fill="#627D98">K8-NVFP4 · 3/3 NIAH</text>
+<rect x="441.7" y="203.6" width="34" height="132.4" rx="2.5" fill="#0F3557"/>
+<text x="458.7" y="197.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F3557">337.5</text>
+<rect x="481.7" y="262.6" width="34" height="73.4" rx="2.5" fill="#1F7A73"/>
+<text x="498.7" y="256.6" text-anchor="middle" font-size="10" font-weight="600" fill="#1F7A73">187.0</text>
+<text x="478.7" y="353" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0F2942">Native 1M (1,047,575)</text>
+<text x="478.7" y="368" text-anchor="middle" font-size="9.5" fill="#627D98">NVFP4 KV · 3/3 NIAH</text>
+<line x1="82" y1="132" x2="82" y2="336" stroke="#829AB1" stroke-width="1"/>
+<line x1="82" y1="336" x2="558" y2="336" stroke="#829AB1" stroke-width="1"/>
+<line x1="588" y1="80" x2="588" y2="368" stroke="#E2E8F0" stroke-width="1"/>
+<text x="612" y="92" font-size="13" font-weight="700" fill="#0F2942">B. 32 GB GDDR7 Allocation at Native 1M Context (29.98 / 31.84 GiB)</text>
+<text x="612" y="108" font-size="10.5" fill="#627D98">Zero OOM, +1.86 GiB free headroom; 20.48B PLE (19.07 GiB) + Embd (0.95 GiB) in DDR5 THP</text>
+<rect x="612.0" y="126" width="289.3" height="28" rx="2" fill="#0F3557"/>
+<rect x="902.5" y="126" width="100.0" height="28" rx="2" fill="#1F7A73"/>
+<rect x="1003.7" y="126" width="85.0" height="28" rx="2" fill="#1D5B8C"/>
+<rect x="1089.9" y="126" width="31.5" height="28" rx="2" fill="#475569"/>
+<rect x="1122.6" y="126" width="4.1" height="28" rx="2" fill="#B45309"/>
+<rect x="1127.9" y="126" width="30.8" height="28" rx="2" fill="#E2E8F0" stroke="#829AB1" stroke-width="0.8"/>
+<rect x="612" y="175" width="11" height="11" rx="2" fill="#0F3557"/>
+<text x="632" y="184" font-size="11" fill="#334E68">10,240 SM12 NVFP4 Experts (100% Resident)</text>
+<text x="1058" y="184" text-anchor="end" font-size="11" font-weight="700" fill="#0F2942">16.88 GiB</text>
+<text x="1156" y="184" text-anchor="end" font-size="10.5" fill="#627D98">(53.0%)</text>
+<line x1="612" y1="194" x2="1160" y2="194" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="612" y="205" width="11" height="11" rx="2" fill="#1F7A73"/>
+<text x="632" y="214" font-size="11" fill="#334E68">Native 1M QAT NVFP4 KV + FP16 Indexer</text>
+<text x="1058" y="214" text-anchor="end" font-size="11" font-weight="700" fill="#0F2942"> 5.88 GiB</text>
+<text x="1156" y="214" text-anchor="end" font-size="10.5" fill="#627D98">(18.5%)</text>
+<line x1="612" y1="224" x2="1160" y2="224" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="612" y="235" width="11" height="11" rx="2" fill="#1D5B8C"/>
+<text x="632" y="244" font-size="11" fill="#334E68">CUDA Graphs, Scratch &amp; Runtime Context</text>
+<text x="1058" y="244" text-anchor="end" font-size="11" font-weight="700" fill="#0F2942"> 5.01 GiB</text>
+<text x="1156" y="244" text-anchor="end" font-size="10.5" fill="#627D98">(15.7%)</text>
+<line x1="612" y1="254" x2="1160" y2="254" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="612" y="265" width="11" height="11" rx="2" fill="#475569"/>
+<text x="632" y="274" font-size="11" fill="#334E68">Q6_K Dense Trunk &amp; lm_head</text>
+<text x="1058" y="274" text-anchor="end" font-size="11" font-weight="700" fill="#0F2942"> 1.90 GiB</text>
+<text x="1156" y="274" text-anchor="end" font-size="10.5" fill="#627D98">( 6.0%)</text>
+<line x1="612" y1="284" x2="1160" y2="284" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="612" y="295" width="11" height="11" rx="2" fill="#B45309"/>
+<text x="632" y="304" font-size="11" fill="#334E68">DFlash2 Drafter + 40.5K L2 Head</text>
+<text x="1058" y="304" text-anchor="end" font-size="11" font-weight="700" fill="#0F2942"> 0.31 GiB</text>
+<text x="1156" y="304" text-anchor="end" font-size="10.5" fill="#627D98">( 1.0%)</text>
+<line x1="612" y1="314" x2="1160" y2="314" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="612" y="325" width="11" height="11" rx="2" fill="#E2E8F0" stroke="#829AB1" stroke-width="1"/>
+<text x="632" y="334" font-size="11" fill="#334E68">Free GDDR7 Headroom (Zero OOM)</text>
+<text x="1058" y="334" text-anchor="end" font-size="11" font-weight="700" fill="#0F2942"> 1.86 GiB</text>
+<text x="1156" y="334" text-anchor="end" font-size="10.5" fill="#627D98">( 5.8%)</text>
+</svg>

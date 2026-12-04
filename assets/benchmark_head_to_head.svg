@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" style="background:#FFFFFF;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-variant-numeric:tabular-nums;">
+<rect width="1200" height="470" fill="#FFFFFF"/>
+<text x="36" y="32" font-size="17" font-weight="700" fill="#0F2942">HyperStrata vs. Official SGLang Cookbook — Qwen4-35B-A3B on 32 GB Blackwell (SM120a)</text>
+<text x="36" y="52" font-size="11.2" fill="#627D98">Hardware-mutex verified, dual-clock SSE (&lt;= 0.48% delta), 100% VRAM-resident experts, lossless speculation</text>
+<circle cx="771" cy="48" r="4.5" fill="#0F3557"/>
+<text x="781" y="52" font-size="11" font-weight="600" fill="#334E68">HyperStrata (RTX 5090 32GB)</text>
+<circle cx="956" cy="48" r="4.5" fill="#94A3B8"/>
+<text x="966" y="52" font-size="11" fill="#334E68">SGLang (RTX 5090 32GB)</text>
+<circle cx="1112" cy="48" r="4.5" fill="#B45309"/>
+<text x="1122" y="52" font-size="11" fill="#334E68">Limit / Bar</text>
+<line x1="36" y1="66" x2="1164" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="92" font-size="13" font-weight="700" fill="#0F2942">A. Single-Stream Decode (c=1, tok/s)</text>
+<text x="36" y="108" font-size="10.5" fill="#627D98">4 non-trivial domains (&gt;= 512 tok), lossless T=0 &amp; ShareGPT T=0.6</text>
+<line x1="166.0" y1="132" x2="166.0" y2="422" stroke="#E2E8F0" stroke-width="1"/>
+<text x="166.0" y="438" text-anchor="middle" font-size="10" fill="#627D98">0</text>
+<line x1="232.5" y1="132" x2="232.5" y2="422" stroke="#E2E8F0" stroke-width="1"/>
+<text x="232.5" y="438" text-anchor="middle" font-size="10" fill="#627D98">300</text>
+<line x1="298.9" y1="132" x2="298.9" y2="422" stroke="#E2E8F0" stroke-width="1"/>
+<text x="298.9" y="438" text-anchor="middle" font-size="10" fill="#627D98">600</text>
+<line x1="365.4" y1="132" x2="365.4" y2="422" stroke="#E2E8F0" stroke-width="1"/>
+<text x="365.4" y="438" text-anchor="middle" font-size="10" fill="#627D98">900</text>
+<line x1="279.5" y1="126" x2="279.5" y2="422" stroke="#B45309" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="279.5" y="122" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B45309">512.1 SGLang Peak</text>
+<text x="158" y="154.1" text-anchor="end" font-size="11" font-weight="700" fill="#0F2942">Math Derivation</text>
+<rect x="166" y="142.1" width="205.7" height="16" rx="2.5" fill="#0F3557"/>
+<rect x="375.7" y="143.1" width="36" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="377.7" y="154.1" font-size="11" font-weight="700" fill="#0F2942">928.6</text>
+<text x="158" y="190.4" text-anchor="end" font-size="11" font-weight="700" fill="#0F2942">4-Domain Mean</text>
+<rect x="166" y="178.4" width="153.6" height="16" rx="2.5" fill="#1F7A73"/>
+<rect x="323.6" y="179.4" width="36" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="325.6" y="190.4" font-size="11" font-weight="700" fill="#0F2942">693.1</text>
+<text x="158" y="226.6" text-anchor="end" font-size="11" font-weight="500" fill="#334E68">Tech Dialogue</text>
+<rect x="166" y="214.6" width="150.1" height="16" rx="2.5" fill="#0F3557"/>
+<rect x="320.1" y="215.6" width="36" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="322.1" y="226.6" font-size="11" font-weight="500" fill="#334E68">677.4</text>
+<text x="158" y="262.9" text-anchor="end" font-size="11" font-weight="500" fill="#334E68">6.3K Doc Synth</text>
+<rect x="166" y="250.9" width="138.0" height="16" rx="2.5" fill="#0F3557"/>
+<rect x="308.0" y="251.9" width="36" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="310.0" y="262.9" font-size="11" font-weight="500" fill="#334E68">622.9</text>
+<text x="158" y="299.1" text-anchor="end" font-size="11" font-weight="500" fill="#334E68">Code Synthesis</text>
+<rect x="166" y="287.1" width="120.4" height="16" rx="2.5" fill="#0F3557"/>
+<rect x="290.4" y="288.1" width="36" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="292.4" y="299.1" font-size="11" font-weight="500" fill="#334E68">543.6</text>
+<text x="158" y="335.4" text-anchor="end" font-size="11" font-weight="500" fill="#334E68">ShareGPT (T=0.6)</text>
+<rect x="166" y="323.4" width="118.5" height="16" rx="2.5" fill="#1D5B8C"/>
+<rect x="288.5" y="324.4" width="36" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="290.5" y="335.4" font-size="11" font-weight="500" fill="#334E68">534.7</text>
+<text x="158" y="371.6" text-anchor="end" font-size="11" font-weight="500" fill="#334E68">SGLang 5090 Peak</text>
+<rect x="166" y="359.6" width="113.5" height="16" rx="2.5" fill="#94A3B8"/>
+<rect x="283.5" y="360.6" width="36" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="285.5" y="371.6" font-size="11" font-weight="500" fill="#334E68">512.1</text>
+<text x="158" y="407.9" text-anchor="end" font-size="11" font-weight="500" fill="#334E68">SGLang PRO 6000</text>
+<rect x="166" y="395.9" width="71.0" height="16" rx="2.5" fill="#CBD5E1"/>
+<rect x="241.0" y="396.9" width="36" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="243.0" y="407.9" font-size="11" font-weight="500" fill="#334E68">320.3</text>
+<line x1="166" y1="132" x2="166" y2="422" stroke="#829AB1" stroke-width="1"/>
+<line x1="166" y1="422" x2="392" y2="422" stroke="#829AB1" stroke-width="1"/>
+<line x1="448" y1="80" x2="448" y2="440" stroke="#E2E8F0" stroke-width="1"/>
+<text x="468" y="92" font-size="13" font-weight="700" fill="#0F2942">B. Cookbook §2.7: 8K In + 1K Out (10 Reqs)</text>
+<text x="468" y="108" font-size="10.5" fill="#627D98">End-to-end tok/s (+85%) &amp; 8K prefill TTFT (2.80x faster)</text>
+<text x="468" y="132" font-size="11" font-weight="600" fill="#334E68">End-to-End Throughput (tok/s, higher is better)</text>
+<text x="580" y="160" text-anchor="end" font-size="11" fill="#334E68">Ours (Q8 Dense)</text>
+<rect x="588" y="148" width="145.2" height="16" rx="2.5" fill="#0F3557"/>
+<text x="739.2" y="160" font-size="10.5" font-weight="600" fill="#0F2942">460.3 (+85.0%)</text>
+<text x="580" y="192" text-anchor="end" font-size="11" fill="#334E68">Ours (Q6 Dense)</text>
+<rect x="588" y="180" width="133.7" height="16" rx="2.5" fill="#1F7A73"/>
+<text x="727.7" y="192" font-size="10.5" font-weight="600" fill="#0F2942">424.0 (+70.5%)</text>
+<text x="580" y="224" text-anchor="end" font-size="11" fill="#334E68">SGLang 5090</text>
+<rect x="588" y="212" width="78.4" height="16" rx="2.5" fill="#94A3B8"/>
+<text x="672.4" y="224" font-size="10.5" font-weight="600" fill="#0F2942">248.7 (baseline)</text>
+<line x1="588" y1="142" x2="588" y2="236" stroke="#829AB1" stroke-width="1"/>
+<line x1="468" y1="258" x2="788" y2="258" stroke="#E2E8F0" stroke-width="1"/>
+<text x="468" y="280" font-size="11" font-weight="600" fill="#334E68">8,192-Token Prefill TTFT (seconds, lower is better)</text>
+<text x="580" y="308" text-anchor="end" font-size="11" fill="#334E68">Ours (Q8 Dense)</text>
+<rect x="588" y="296" width="41.3" height="16" rx="2.5" fill="#0F3557"/>
+<text x="635.3" y="308" font-size="10.5" font-weight="600" fill="#0F2942">0.493s (17.0K/s)</text>
+<text x="580" y="340" text-anchor="end" font-size="11" fill="#334E68">Ours (Q6 Dense)</text>
+<rect x="588" y="328" width="48.6" height="16" rx="2.5" fill="#1F7A73"/>
+<text x="642.6" y="340" font-size="10.5" font-weight="600" fill="#0F2942">0.580s (14.4K/s)</text>
+<text x="580" y="372" text-anchor="end" font-size="11" fill="#334E68">SGLang 5090</text>
+<rect x="588" y="360" width="115.7" height="16" rx="2.5" fill="#94A3B8"/>
+<text x="709.7" y="372" font-size="10.5" font-weight="600" fill="#0F2942">1.381s (5.9K/s)</text>
+<line x1="588" y1="290" x2="588" y2="384" stroke="#829AB1" stroke-width="1"/>
+<text x="468" y="422" font-size="10" fill="#627D98">Peak VRAM: 23.21 GiB (Ours) vs. 27.72 GiB (SGLang) — saves 4.51 GiB</text>
+<line x1="808" y1="80" x2="808" y2="440" stroke="#E2E8F0" stroke-width="1"/>
+<text x="828" y="92" font-size="13" font-weight="700" fill="#0F2942">C. OpenAI /v1 Concurrency Scaling (c=1..64)</text>
+<text x="828" y="108" font-size="10.5" fill="#627D98">Aggregate tok/s (T=0.6); SGLang 5090 32GB caps at c=4 (OOM &gt;= 8)</text>
+<line x1="866" y1="404.0" x2="1154" y2="404.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="860" y="407.5" text-anchor="end" font-size="9.5" fill="#627D98">0</text>
+<line x1="866" y1="339.7" x2="1154" y2="339.7" stroke="#E2E8F0" stroke-width="1"/>
+<text x="860" y="343.2" text-anchor="end" font-size="9.5" fill="#627D98">300</text>
+<line x1="866" y1="275.4" x2="1154" y2="275.4" stroke="#E2E8F0" stroke-width="1"/>
+<text x="860" y="278.9" text-anchor="end" font-size="9.5" fill="#627D98">600</text>
+<line x1="866" y1="211.0" x2="1154" y2="211.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="860" y="214.5" text-anchor="end" font-size="9.5" fill="#627D98">900</text>
+<line x1="866" y1="146.7" x2="1154" y2="146.7" stroke="#E2E8F0" stroke-width="1"/>
+<text x="860" y="150.2" text-anchor="end" font-size="9.5" fill="#627D98">1200</text>
+<line x1="866.0" y1="404" x2="866.0" y2="408" stroke="#829AB1" stroke-width="1"/>
+<text x="866.0" y="421" text-anchor="middle" font-size="10" fill="#334E68">c=1</text>
+<line x1="923.6" y1="404" x2="923.6" y2="408" stroke="#829AB1" stroke-width="1"/>
+<text x="923.6" y="421" text-anchor="middle" font-size="10" fill="#334E68">c=4</text>
+<line x1="981.2" y1="404" x2="981.2" y2="408" stroke="#829AB1" stroke-width="1"/>
+<text x="981.2" y="421" text-anchor="middle" font-size="10" fill="#334E68">c=8</text>
+<line x1="1038.8" y1="404" x2="1038.8" y2="408" stroke="#829AB1" stroke-width="1"/>
+<text x="1038.8" y="421" text-anchor="middle" font-size="10" fill="#334E68">c=16</text>
+<line x1="1096.4" y1="404" x2="1096.4" y2="408" stroke="#829AB1" stroke-width="1"/>
+<text x="1096.4" y="421" text-anchor="middle" font-size="10" fill="#334E68">c=32</text>
+<line x1="1154.0" y1="404" x2="1154.0" y2="408" stroke="#829AB1" stroke-width="1"/>
+<text x="1154.0" y="421" text-anchor="middle" font-size="10" fill="#334E68">c=64</text>
+<line x1="933.6" y1="144" x2="933.6" y2="404" stroke="#B45309" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="938.6" y="392" font-size="9.5" font-weight="600" fill="#B45309">SGLang 32GB OOM (c&gt;=8)</text>
+<polyline fill="none" stroke="#1F7A73" stroke-width="1.9" stroke-dasharray="7,4" points="866.0,308.9 923.6,297.7 981.2,262.8 1038.8,224.2 1096.4,221.1"/>
+<circle cx="866.0" cy="308.9" r="3.8" fill="#1F7A73"/>
+<circle cx="923.6" cy="297.7" r="3.8" fill="#1F7A73"/>
+<circle cx="981.2" cy="262.8" r="3.8" fill="#1F7A73"/>
+<circle cx="1038.8" cy="224.2" r="3.8" fill="#1F7A73"/>
+<circle cx="1096.4" cy="221.1" r="3.8" fill="#1F7A73"/>
+<polyline fill="none" stroke="#0F3557" stroke-width="2.3" points="866.0,345.7 923.6,271.9 981.2,219.7 1038.8,193.3 1096.4,171.5 1154.0,167.5"/>
+<circle cx="866.0" cy="345.7" r="4.3" fill="#0F3557"/>
+<text x="866.0" y="360.7" text-anchor="middle" font-size="10" font-weight="700" fill="#0F3557">271.9</text>
+<circle cx="923.6" cy="271.9" r="4.3" fill="#0F3557"/>
+<circle cx="981.2" cy="219.7" r="4.3" fill="#0F3557"/>
+<text x="981.2" y="210.7" text-anchor="middle" font-size="10" font-weight="700" fill="#0F3557">859.8</text>
+<circle cx="1038.8" cy="193.3" r="4.3" fill="#0F3557"/>
+<circle cx="1096.4" cy="171.5" r="4.3" fill="#0F3557"/>
+<text x="1096.4" y="162.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0F3557">1084.4</text>
+<circle cx="1154.0" cy="167.5" r="4.3" fill="#0F3557"/>
+<text x="1158.0" y="158.5" text-anchor="end" font-size="10" font-weight="700" fill="#0F3557">1102.9</text>
+<text x="1096.4" y="241.1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1F7A73">Batch16+DFlash2 (853.1)</text>
+<text x="828" y="442" font-size="10" fill="#627D98">Solid: Batch32/64 W4A4 (OMMA.SF.16864) · Dashed: Batch16 + DFlash2</text>
+<line x1="866" y1="136" x2="866" y2="404" stroke="#829AB1" stroke-width="1"/>
+<line x1="866" y1="404" x2="1154" y2="404" stroke="#829AB1" stroke-width="1"/>
+</svg>

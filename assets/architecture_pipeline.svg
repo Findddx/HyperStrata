@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" style="background:#FFFFFF;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-variant-numeric:tabular-nums;">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#829AB1"/></marker>
+<marker id="arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1F7A73"/></marker>
+</defs>
+<rect width="1200" height="430" fill="#FFFFFF"/>
+<text x="36" y="32" font-size="17" font-weight="700" fill="#0F2942">HyperStrata SM120a Execution &amp; Memory-Hierarchy Architecture (Qwen4-35B-A3B)</text>
+<text x="36" y="52" font-size="11.5" fill="#627D98">Zero-copy 2 MiB THP host PLE + 100% VRAM-resident SM12 NVFP4 experts + Q4_K/Q6_K INT8 TC trunk + causal DFlash2 loop</text>
+<line x1="36" y1="66" x2="1164" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="90" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#627D98">HOST DDR5 RAM (0 B GPU VRAM)</text>
+<rect x="36" y="104" width="264" height="148" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<circle cx="52" cy="124" r="4.2" fill="#1F7A73"/>
+<text x="64" y="128" font-size="12" font-weight="700" fill="#0F2942">2 MiB THP Zero-Copy PLE</text>
+<text x="52" y="149" font-size="10.8" fill="#334E68">20.48B params (19.07 GiB FP8-E4M3)</text>
+<text x="52" y="167" font-size="10.8" fill="#334E68">128 shards · SplitMix64 3-gram hash</text>
+<text x="52" y="185" font-size="10.8" fill="#334E68">Prime moduli [10000019..10000339]</text>
+<text x="52" y="203" font-size="10.8" fill="#334E68">MADV_HUGEPAGE + cudaHostRegisterMapped</text>
+<text x="52" y="221" font-size="10.8" fill="#334E68">16 KB/tok PCIe gather (&lt; 2 us, 0 spin)</text>
+<rect x="36" y="270" width="264" height="120" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<circle cx="52" cy="290" r="4.2" fill="#94A3B8"/>
+<text x="64" y="294" font-size="12" font-weight="700" fill="#0F2942">Host-Mapped BF16 Embeddings</text>
+<text x="52" y="315" font-size="10.8" fill="#334E68">248,320 x 2,048 BF16 (0.95 GiB RAM)</text>
+<text x="52" y="333" font-size="10.8" fill="#334E68">Zero VRAM footprint; EOS=248044 reset</text>
+<text x="52" y="351" font-size="10.8" fill="#334E68">Frees 20.0 GiB VRAM so all 10,240</text>
+<text x="52" y="369" font-size="10.8" fill="#334E68">MoE experts stay 100% GPU-resident</text>
+<line x1="300" y1="178" x2="346" y2="178" stroke="#1F7A73" stroke-width="1.5" marker-end="url(#arr_teal)"/>
+<text x="323" y="170" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1F7A73">PCIe</text>
+<line x1="300" y1="330" x2="346" y2="330" stroke="#829AB1" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="350" y="90" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#627D98">32 GB GDDR7 WHOLE-WINDOW CUDA GRAPH (0 REGISTER SPILLS)</text>
+<rect x="350" y="104" width="486" height="86" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<circle cx="366" cy="124" r="4.2" fill="#0F3557"/>
+<text x="378" y="128" font-size="12" font-weight="700" fill="#0F2942">81x 4-Stream Hyper-Connections + Q4_K/Q6_K/Q8_0 Dense Trunk</text>
+<text x="366" y="149" font-size="10.8" fill="#334E68">69.7% active params (2.32B) -&gt; 0.80 GB Q4_K+Q6_K_KV; NTILES=1..8 INT8 TC</text>
+<text x="366" y="167" font-size="10.8" fill="#334E68">Fused 4x2048 grouped RMSNorm + Q8_1 quant + CUDA 13 PDL (786 edges, 0-spill)</text>
+<rect x="350" y="204" width="236" height="104" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<circle cx="366" cy="224" r="4.2" fill="#1D5B8C"/>
+<text x="378" y="228" font-size="12" font-weight="700" fill="#0F2942">30x Gated DeltaNet</text>
+<text x="366" y="249" font-size="10.8" fill="#334E68">16 K / 32 V heads (dim 128)</text>
+<text x="366" y="267" font-size="10.8" fill="#334E68">Exact FP32 128x128 state S_t</text>
+<text x="366" y="285" font-size="10.8" fill="#334E68">Fused conv1d (K=4) + sigmoid gate</text>
+<rect x="600" y="204" width="236" height="104" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<circle cx="616" cy="224" r="4.2" fill="#1D5B8C"/>
+<text x="628" y="228" font-size="12" font-weight="700" fill="#0F2942">10x Qwen Sparse Attention</text>
+<text x="616" y="249" font-size="10.8" fill="#334E68">Exact FP64 M-RoPE (theta=1e7, 1M)</text>
+<text x="616" y="267" font-size="10.8" fill="#334E68">2-CTA Cluster Top-512 (34.1 us)</text>
+<text x="616" y="285" font-size="10.8" fill="#334E68">5.625 GiB QAT NVFP4 KV @ 1M ctx</text>
+<rect x="350" y="322" width="486" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<circle cx="366" cy="342" r="4.2" fill="#0F3557"/>
+<text x="378" y="346" font-size="12" font-weight="700" fill="#0F2942">40x SM12 Pre-Swizzled NVFP4 MoE (10,240 / 10,240 Resident = 16.88 GiB)</text>
+<text x="366" y="367" font-size="10.8" fill="#334E68">Zero CPU doorbells · Dual TC: sm12 HMMA (48.9 us/L @ T=8) &amp; w4a4 OMMA.SF.16864</text>
+<text x="366" y="385" font-size="10.8" fill="#334E68">Native Q8_0 / Q6_K lm_head (248,320 vocab: 341 us @ T=8 at 1,585 GB/s GDDR7)</text>
+<line x1="468" y1="190" x2="468" y2="202" stroke="#829AB1" stroke-width="1.3" marker-end="url(#arr)"/>
+<line x1="718" y1="190" x2="718" y2="202" stroke="#829AB1" stroke-width="1.3" marker-end="url(#arr)"/>
+<line x1="468" y1="308" x2="468" y2="320" stroke="#829AB1" stroke-width="1.3" marker-end="url(#arr)"/>
+<line x1="718" y1="308" x2="718" y2="320" stroke="#829AB1" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="884" y="90" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#627D98">LOSSLESS SPECULATIVE ENGINE</text>
+<rect x="884" y="104" width="280" height="178" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="900" cy="124" r="4.2" fill="#1F7A73"/>
+<text x="912" y="128" font-size="12" font-weight="700" fill="#0F2942">Causal DFlash2 Block Drafter</text>
+<text x="900" y="149" font-size="10.8" fill="#334E68">5L Diffusion Drafter (312 MiB VRAM)</text>
+<text x="900" y="167" font-size="10.8" fill="#334E68">W4A16 SM120a NVFP4 MLP + Q8_0 attn</text>
+<text x="900" y="185" font-size="10.8" fill="#334E68">is_causal=true lower-triangular mask</text>
+<text x="900" y="203" font-size="10.8" fill="#334E68">Zero-compute layer[l+1].attn_hc.mix</text>
+<text x="900" y="221" font-size="10.8" fill="#334E68">taps at L={20,24,28,32,36} -&gt; AL 5.41</text>
+<text x="900" y="239" font-size="10.8" fill="#334E68">98.3K / 128.5K Qwen4 head (0-spill topk)</text>
+<text x="900" y="257" font-size="10.8" fill="#334E68">0.54 ms/step · 2K sliding ring (opt sink)</text>
+<rect x="884" y="298" width="280" height="106" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<circle cx="900" cy="318" r="4.2" fill="#0F3557"/>
+<text x="912" y="322" font-size="12" font-weight="700" fill="#0F2942">Exact 3-State Rollback Gate</text>
+<text x="900" y="343" font-size="10.8" fill="#334E68">Atomic prefix commit across:</text>
+<text x="900" y="361" font-size="10.8" fill="#334E68">1. 30L FP32 GDN state &amp; conv1d</text>
+<text x="900" y="379" font-size="10.8" fill="#334E68">2. Layer-1 PLE dilated conv &amp; 3-gram</text>
+<text x="900" y="397" font-size="10.8" fill="#334E68">3. 10L QSA KV &amp; block-indexer caches</text>
+<line x1="836" y1="152" x2="882" y2="152" stroke="#1F7A73" stroke-width="1.5" marker-end="url(#arr_teal)"/>
+<text x="859" y="145" text-anchor="middle" font-size="9" font-weight="600" fill="#1F7A73">5 Taps</text>
+<line x1="884" y1="240" x2="838" y2="240" stroke="#0F3557" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="860" y="233" text-anchor="middle" font-size="9" font-weight="600" fill="#0F3557">B=8</text>
+<line x1="836" y1="362" x2="882" y2="362" stroke="#829AB1" stroke-width="1.3" marker-end="url(#arr)"/>
+</svg>
