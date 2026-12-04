@@ -1,0 +1,35 @@
+# Build artifacts
+build/
+build-*/
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.a
+*.lib
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Model weights, packs, and runtime logs
+models/
+packs/
+logs/
+cache/
+*.gguf
+*.safetensors
+*.pack
+*.bin
+!bench/**
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

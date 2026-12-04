@@ -1,0 +1,20 @@
+You are acting as a Principal GPU Systems Architect reviewing a multi-turn technical engineering discussion. Read the prior turns carefully and deliver a complete, actionable architectural review for Turn 4.
+
+--- Turn 1 (Systems Engineer) ---
+We are serving a 35B sparse MoE hybrid model (30 linear-attention layers, 10 sparse full-attention layers, 256 routed experts with top-8 routing, plus a 20.5B hashed n-gram lookup table at layer 2) on a single 32 GB GDDR7 GPU with 123 GB host DDR5 and PCIe Gen5 x16. When main weights are quantized to 4-bit (~19.5 GB), we have ~11 GB of free VRAM for activations, DeltaNet states, and 10 layers of sparse attention KV + indexer caches.
+
+--- Turn 2 (Reviewer) ---
+Keeping the 20.5B n-gram table in pinned host RAM is clean because it depends only on token IDs and touches a few kilobytes per token. The harder tension is co-residency at 1M context: 10 layers of BF16 KV cache with 2 KV heads and head_dim=256 is 10 * 2 * 2 * 256 * 2 bytes = 20,480 bytes per token, which is 20 GiB at 1M tokens — exceeding our 11 GB VRAM headroom. However, the sparse attention indexer only selects 2,048 tokens (512 blocks of 4 tokens) per layer.
+
+--- Turn 3 (Systems Engineer) ---
+We are considering three candidate designs for 1M context KV storage:
+- Option A: Keep all 10 layers of KV in VRAM using FP8 K + Q4 V (or Q4_0 K/V), keeping indexer keys in FP8/FP16 in VRAM.
+- Option B: Keep indexer keys 100% in VRAM, keep the 1M KV cache in pinned DDR5 RAM in BF16/FP8, and gather only the selected 2,048 tokens per QSA layer over PCIe Gen5 x16 on demand (with a small GPU LRU hot-block cache).
+- Option C: Split layers — keep recent 64K tokens + hot blocks in VRAM FP8 and spill cold blocks to pinned host RAM, with asynchronous prefetch driven by layer `l`'s indexer for layer `l` attention.
+
+--- Turn 4 (Your Response) ---
+Provide a thorough, quantitative engineering review covering:
+1. Exact memory footprint calculations at 128K, 256K, and 1M tokens for Option A, Option B, and Option C (including indexer raw/pooled keys, KV payload, scales, and GPU hot-block cache overhead).
+2. Exact single-step decode latency impact (microseconds per QSA layer and across all 10 QSA layers) on PCIe Gen5 x16 (~50 GB/s effective unidirectional H2D, ~1–2 us small-transfer overhead) vs GDDR7 (~1,500–1,700 GB/s effective), analyzing both single-token (`m=1`) decode and speculative verification (`m=4` tokens, where the union of selected blocks can grow up to 4x).
+3. Numerical accuracy risks of each option (especially QSA indexer quantization flipping top-k block boundaries vs Q4 KV quantization degrading needle retrieval at 5% depth).
+4. A concrete recommendation specifying the primary architecture, fallback tiering thresholds, CUDA stream / pinned-memory synchronization strategy, and failure modes to monitor during 1M soak tests.

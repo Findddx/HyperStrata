@@ -1,0 +1,10 @@
+Design and implement a production-grade, header-only C++20 lock-free single-producer single-consumer (SPSC) bounded ring buffer with batched reserve/commit semantics and cache-line contention isolation, suitable for streaming GPU command descriptors between a host scheduler thread and a CUDA submission thread.
+
+Provide all of the following in a single cohesive technical response (no placeholders, no ellipsis, no skipped functions):
+1. Memory ordering proof: explain the exact `std::memory_order` pairing (`relaxed`, `acquire`, `release`) required for `head_`, `tail_`, and the cached shadow indices (`cached_head_`, `cached_tail_`), including why `seq_cst` is unnecessary on x86-64 and ARM64 and where a missing `acquire` fence would cause torn descriptor reads.
+2. Complete C++20 implementation (`template <typename T, std::size_t CapacityPow2> class SpscRingBuffer`) supporting:
+   - Compile-time power-of-two capacity check and `std::is_trivially_copyable_v<T>` static assertion,
+   - `alignas(64)` separation of producer-owned, consumer-owned, and read-only fields,
+   - Single-item `try_push` / `try_pop` and batched `reserve_write(n)` / `commit_write(n)` / `peek_read(n)` / `release_read(n)` returning contiguous span pairs across wrap-around boundaries.
+3. A standalone C++20 verification test harness covering wrap-around edge cases, full/empty boundary invariants, batched partial reads, and a multi-threaded stress test validating strict FIFO sequence numbers and checksum integrity over 5 million messages.
+4. A concise quantitative analysis of PCIe/DMA descriptor latency when batching 1 vs 8 vs 32 commands per doorbell write.

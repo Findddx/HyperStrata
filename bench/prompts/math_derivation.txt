@@ -1,0 +1,10 @@
+Give a rigorous, self-contained mathematical derivation and stability analysis for chunkwise parallel linear attention under the gated delta rule used in recurrent sequence models.
+
+Consider a single head with query $q_t \in \mathbb{R}^d$, unit-normalized key $k_t \in \mathbb{R}^d$ ($\|k_t\|_2 = 1$), value $v_t \in \mathbb{R}^{d_v}$, scalar log-decay $g_t \le 0$ (so decay factor $\alpha_t = e^{g_t} \in (0, 1]$), and write step size $\beta_t \in (0, 1)$. The recurrent state $S_t \in \mathbb{R}^{d \times d_v}$ evolves from $S_0$ as:
+$$S_t = \alpha_t S_{t-1} + \beta_t k_t (v_t - \alpha_t S_{t-1}^\top k_t)^\top, \qquad o_t = S_t^\top q_t.$$
+
+Work through every step explicitly without skipping algebraic manipulations:
+1. Rewrite the one-step transition as a rank-1 Householder-like operator $S_t = \alpha_t (I - \beta_t k_t k_t^\top) S_{t-1} + \beta_t k_t v_t^\top$, and prove that for $\beta_t \in (0, 2)$ and $\alpha_t \in (0, 1]$, the spectral norm satisfies $\|\alpha_t (I - \beta_t k_t k_t^\top)\|_2 \le \alpha_t \le 1$.
+2. Derive the WY-representation for a contiguous chunk of $C$ steps ($t = 1, \dots, C$) starting from chunk initial state $S_0$: express both the intra-chunk outputs $O_{[1:C]}$ and the chunk-end state $S_C$ in terms of a strictly lower-triangular $C \times C$ matrix $M$, its inverse $(I + M)^{-1}$, cumulative log-decays $\Gamma_{i,j} = \exp\!\left(\sum_{r=j+1}^{i} g_r\right)$, and block matrix multiplications (GEMMs).
+3. Analyze floating-point error accumulation over $L = 1{,}048{,}576$ steps comparing BF16 (7-bit significand, $\epsilon_{\text{mach}} = 2^{-7}$) versus FP32 (23-bit significand, $\epsilon_{\text{mach}} = 2^{-23}$) storage of $S_t$: compute the worst-case relative state drift bound when $\alpha_t = 0.9995$ and explain why small updates $\beta_t k_t \delta_t^\top$ suffer catastrophic rounding stagnation in BF16.
+4. Derive the exact algebraic rollback condition required when speculative verification processes $K$ candidate tokens in parallel and rejects starting at token $a+1 < K$, showing what minimum intermediate state must be checkpointed to avoid recomputing the prefix.
